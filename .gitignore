@@ -27,3 +27,10 @@ data/*.kuzu*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Personal planning / AI-assistant notes
+CLAUDE.md
+AGENTS.md
+WORKLOG.md
+STUDY_NOTES.md
+opscopilot_daily_masterplan.md
