@@ -103,7 +103,7 @@ def ingest_to_vector_store(
 ) -> tuple[OpsVectorStore, float]:
     """Ingest document chunks into persistent vector store with execution timing."""
     settings = get_settings()
-    target_dir = persist_dir or settings.chroma_persist_dir
+    target_dir = persist_dir or settings.vector_store_dir
     embeddings = embedding_model or get_embedding_model()
 
     if documents is None:
@@ -139,14 +139,14 @@ if __name__ == "__main__":
 
     # 3. Vector Embeddings & Persistence
     settings = get_settings()
-    print(f"\n[EMBED & PERSIST] Saving embeddings to '{settings.chroma_persist_dir}'...")
+    print(f"\n[EMBED & PERSIST] Saving embeddings to '{settings.vector_store_dir}'...")
     store, elapsed = ingest_to_vector_store(chunks)
 
     print(f"  -> Successfully persisted {store.count()} chunks in {elapsed:.3f} seconds!")
     print(f"  -> Database file located at: {store.db_path.resolve()}")
 
     # 4. Verify disk persistence files
-    db_files = list(Path(settings.chroma_persist_dir).glob("*"))
+    db_files = list(Path(settings.vector_store_dir).glob("*"))
     print(f"\n[DISK VERIFICATION] Files in persistent directory:")
     for f in db_files:
         print(f"  * {f.name} ({f.stat().st_size:,} bytes)")

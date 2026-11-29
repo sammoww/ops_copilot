@@ -83,7 +83,7 @@ def create_scene_1_frames() -> list[tuple[Image.Image, int]]:
 
     # Typewriter streaming text lines
     lines = [
-        "Based on verified runbooks retrieved from ChromaDB:",
+        "Based on verified runbooks retrieved from the vector store:",
         "1. Isolate the degraded primary to avoid split-brain clustering.",
         "2. Promote synchronous replica command:",
         "   /usr/lib/postgresql/16/bin/pg_ctl promote -D /var/lib/postgresql/16/main",

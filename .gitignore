@@ -16,8 +16,8 @@ __pycache__/
 htmlcov/
 
 # Local Vector Database & Data Artifacts
-chroma_db/
-test_chroma/
+vector_db/
+test_vector_db/
 *.sqlite3
 *.kuzu*
 data/*.kuzu*
@@ -27,3 +27,10 @@ data/*.kuzu*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Personal planning / AI-assistant notes
+CLAUDE.md
+AGENTS.md
+WORKLOG.md
+STUDY_NOTES.md
+opscopilot_daily_masterplan.md

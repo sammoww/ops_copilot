@@ -128,16 +128,16 @@ def create_incident_ticket(title: str, severity: str = "P1") -> dict[str, Any]:
 
 
 class RunbookSearchInput(BaseModel):
-    """Input schema for querying operational runbooks in ChromaDB."""
+    """Input schema for querying operational indexed runbooks."""
 
     query: str = Field(
-        description="Search phrase or operational topic to look up in ChromaDB runbooks (e.g. 'PostgreSQL replica failover', 'SLA refund policy')."
+        description="Search phrase or operational topic to look up in the indexed runbooks (e.g. 'PostgreSQL replica failover', 'SLA refund policy')."
     )
 
 
 @tool("search_runbooks", args_schema=RunbookSearchInput)
 def search_runbooks(query: str) -> dict[str, Any]:
-    """Search verified SRE incident runbooks and operational procedures in the ChromaDB vector store."""
+    """Search verified SRE incident runbooks and operational procedures in the SQLite vector store."""
     from src.query import get_vector_store
     from src.rag_chain import format_docs
 
