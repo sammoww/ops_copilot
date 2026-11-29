@@ -13,7 +13,7 @@ from src.vector_store import OpsVectorStore, get_embedding_model
 def get_vector_store(persist_dir: Optional[str] = None) -> OpsVectorStore:
     """Connect to the persistent vector store in read-only mode."""
     settings = get_settings()
-    target_dir = persist_dir or settings.chroma_persist_dir
+    target_dir = persist_dir or settings.vector_store_dir
 
     db_path = Path(target_dir) / "runbooks.sqlite3"
     if not db_path.exists():

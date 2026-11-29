@@ -25,7 +25,7 @@ class OpsVectorStore(VectorStore):
 
     def __init__(
         self,
-        persist_dir: str | Path = "./chroma_db",
+        persist_dir: str | Path = "./vector_db",
         embedding_function: Optional[Embeddings] = None,
         collection_name: str = "runbooks",
     ):
@@ -150,7 +150,7 @@ class OpsVectorStore(VectorStore):
         cls,
         documents: list[Document],
         embedding: Embeddings,
-        persist_dir: str | Path = "./chroma_db",
+        persist_dir: str | Path = "./vector_db",
         collection_name: str = "runbooks",
         **kwargs: Any,
     ) -> "OpsVectorStore":
@@ -171,7 +171,7 @@ class OpsVectorStore(VectorStore):
         texts: list[str],
         embedding: Embeddings,
         metadatas: Optional[list[dict[str, Any]]] = None,
-        persist_dir: str | Path = "./chroma_db",
+        persist_dir: str | Path = "./vector_db",
         collection_name: str = "runbooks",
         **kwargs: Any,
     ) -> "OpsVectorStore":

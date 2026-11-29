@@ -129,7 +129,7 @@ class MockGroundedChatModel(BaseChatModel):
                         return ChatResult(generations=[ChatGeneration(message=AIMessage(content=REFUSAL_PHRASE))])
 
                     ans = (
-                        "Based on verified runbooks retrieved from ChromaDB:\n"
+                        "Based on verified runbooks retrieved from the vector store:\n"
                         "1. Isolate the degraded primary to avoid split-brain conditions [Source: database_failover_runbook.md, Section: 4.1 Isolate Primary].\n"
                         "2. Execute replica promotion command: `/usr/lib/postgresql/16/bin/pg_ctl promote -D /var/lib/postgresql/16/main` [Source: database_failover_runbook.md, Section: 4.2 Promote Synchronous Replica].\n"
                         "3. Update PgBouncer upstream routing configuration to point to the new primary node [Source: database_failover_runbook.md, Section: 4.3 Switch PgBouncer]."

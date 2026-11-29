@@ -10,16 +10,16 @@ def test_settings_loads_valid_env():
     """Verify Settings initializes cleanly with required values."""
     settings = Settings(
         OPENAI_API_KEY="sk-test-sample-key",
-        CHROMA_PERSIST_DIR="./custom_chroma",
+        VECTOR_STORE_DIR="./custom_vector_db",
     )
     assert settings.openai_api_key.get_secret_value() == "sk-test-sample-key"
-    assert settings.chroma_persist_dir == "./custom_chroma"
+    assert settings.vector_store_dir == "./custom_vector_db"
 
 
-def test_settings_default_chroma_dir():
-    """Verify default fallback for CHROMA_PERSIST_DIR."""
+def test_settings_default_vector_store_dir():
+    """Verify default fallback for VECTOR_STORE_DIR."""
     settings = Settings(OPENAI_API_KEY="sk-test-sample-key")
-    assert settings.chroma_persist_dir == "./chroma_db"
+    assert settings.vector_store_dir == "./vector_db"
 
 
 def test_settings_secret_masking():

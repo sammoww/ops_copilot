@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sammoww/ops_copilot"><img src="https://img.shields.io/badge/Tests-88%2F88%20Passing-brightgreen?style=flat-square&logo=pytest" alt="Test Status"></a>
+  <a href="https://github.com/sammoww/ops_copilot"><img src="https://img.shields.io/badge/Tests-81%2F81%20Passing-brightgreen?style=flat-square&logo=pytest" alt="Test Status"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.12-blue?style=flat-square&logo=python" alt="Python Version"></a>
   <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/API-FastAPI%20REST%20%26%20SSE-009688?style=flat-square&logo=fastapi" alt="FastAPI"></a>
   <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/UI-Streamlit%201.35%2B-FF4B4B?style=flat-square&logo=streamlit" alt="Streamlit"></a>
@@ -59,7 +59,7 @@
                   │                                             │
                   ▼                                             ▼
 +----------------------------------+          +---------------------------------+
-|      CHROMADB VECTOR STORE       |          |      INCIDENT ACTION TOOLS      |
+|      SQLITE VECTOR STORE         |          |      INCIDENT ACTION TOOLS      |
 |  - Cosine similarity search (k=3)|          |  - get_service_status           |
 |  - Strict provenance metadata    |          |  - create_incident_ticket       |
 |  - Strict zero-hallucination     |          |  - search_runbooks              |
@@ -111,10 +111,14 @@
 | **User Interface** | Streamlit | Decoupled reactive chat UI, `st.session_state` memory |
 | **AI Orchestration** | LangChain Core (LCEL) | Declarative pipelines, history-aware retrievers, ReAct agent |
 | **Tool Execution** | Pydantic v2 | Strict argument schemas, type validation, error recovery |
-| **Vector Storage** | ChromaDB, SQLite3 | Persistent vector database, cosine similarity matching |
+| **Vector Storage** | SQLite3 + NumPy (custom LangChain `VectorStore`) | Persistent embeddings, cosine similarity search |
 | **Embeddings** | `text-embedding-3-small` | 1536-dimensional dense representations |
 | **Containerization** | Docker, Docker Compose | Layer-cached builds, non-root user, multi-service network |
 | **Test Suite** | Pytest, HTTPX | 81 automated tests verifying end-to-end functionality in <5s |
+
+> **Why a custom SQLite vector store?** ChromaDB's native HNSW backend needs Microsoft C++ Build Tools on Windows. At runbook scale, brute-force cosine similarity over float32 embeddings in SQLite is fast enough, has no extra service to run, and still plugs into LangChain through the `VectorStore` interface.
+>
+> **Note on tools:** `get_service_status` and `create_incident_ticket` run against a mock telemetry registry with fixed responses, so the agent loop can be demoed and tested without real infrastructure.
 
 ---
 
@@ -127,7 +131,7 @@ Make sure [Docker Desktop](https://www.docker.com/) is running, then:
 ```bash
 # 1. Clone the repository
 git clone https://github.com/sammoww/ops_copilot.git
-cd OpsCopilot
+cd ops_copilot
 
 # 2. Copy the environment configuration
 cp .env.example .env
@@ -155,7 +159,7 @@ source venv/bin/activate
 # 2. Install dependencies
 pip install -r requirements.txt
 
-# 3. Ingest runbook data into ChromaDB
+# 3. Ingest runbook data into the SQLite vector store
 python -m src.ingest
 
 # 4. Start the FastAPI backend (Terminal 1)

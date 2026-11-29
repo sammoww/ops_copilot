@@ -16,8 +16,8 @@ __pycache__/
 htmlcov/
 
 # Local Vector Database & Data Artifacts
-chroma_db/
-test_chroma/
+vector_db/
+test_vector_db/
 *.sqlite3
 *.kuzu*
 data/*.kuzu*

@@ -20,10 +20,10 @@ class Settings(BaseSettings):
         description="OpenAI API key used for text embeddings and LLM calls",
     )
 
-    chroma_persist_dir: str = Field(
-        default="./chroma_db",
-        alias="CHROMA_PERSIST_DIR",
-        description="Local directory path where Chroma vector database persists chunks and embeddings",
+    vector_store_dir: str = Field(
+        default="./vector_db",
+        alias="VECTOR_STORE_DIR",
+        description="Local directory where the SQLite vector store persists chunks and embeddings",
     )
 
     model_config = SettingsConfigDict(
@@ -52,7 +52,7 @@ if __name__ == "__main__":
         )
         print("[SUCCESS] Environment loaded successfully:")
         print(f" - OPENAI_API_KEY:    {masked_key} (SecretStr masked)")
-        print(f" - CHROMA_PERSIST_DIR: {settings.chroma_persist_dir}")
+        print(f" - VECTOR_STORE_DIR: {settings.vector_store_dir}")
         print(f" - ENV FILE PATH:     {settings.model_config.get('env_file')}")
     except ValidationError as err:
         print("[FAILURE] Configuration validation failed:")
